@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>A Very Serious Inquiry</title>
+    <style>
+        body {
+            text-align: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #fff0f3; /* Soft pink background */
+            color: #d63384; /* Deep pink text */
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(255, 182, 193, 0.5);
+            border: 2px solid #ffb6c1;
+            z-index: 10;
+        }
+
+        h1 { font-size: 2.5rem; margin-bottom: 10px; }
+        
+        button {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.2s;
+            margin: 10px;
+        }
+
+        #yesBtn {
+            background-color: #ff4d6d;
+            color: white;
+            font-weight: bold;
+        }
+
+        #yesBtn:hover { transform: scale(1.1); }
+
+        #noBtn {
+            background-color: #adb5bd;
+            color: white;
+            position: absolute;
+        }
+
+        .flower {
+            font-size: 100px;
+            display: none;
+            margin-top: 20px;
+            animation: grow 0.8s ease-out forwards;
+        }
+
+        @keyframes grow {
+            from { transform: scale(0); }
+            to { transform: scale(1); }
+        }
+
+        /* Small floating hearts decoration */
+        .heart-bg {
+            position: absolute;
+            color: #ffccd5;
+            font-size: 20px;
+            user-select: none;
+            z-index: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>⚠️ ATTENTION</h1>
+        <h2>This is a legally binding Valentine request</h2>
+        <p style="font-size:1.1rem; color: #555;">
+            Dear Bipika Kumari Chaudhary,<br><br>
+            After extensive research and deep emotional analysis...
+        </p>
+        <h2>Will you be my Valentine?</h2>
+        
+        <div style="margin-top: 20px;">
+            <button id="yesBtn" onclick="yesClicked()">YES ❤️</button>
+            <button id="noBtn" onmouseenter="moveNoButton()" onclick="moveNoButton()">NO</button>
+        </div>
+
+        <div id="flower" class="flower">🌹</div>
+        
+        <p style="margin-top:40px; font-size:0.8rem; color: #999;">
+            *By clicking YES you agree to be my Valentine forever. No refunds.*
+        </p>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById("noBtn");
+
+        function moveNoButton() {
+            // Calculate random positions within the viewport
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            
+            noBtn.style.left = x + "px";
+            noBtn.style.top = y + "px";
+        }
+
+        function yesClicked() {
+            document.getElementById("flower").style.display = "block";
+            document.getElementById("noBtn").style.display = "none"; // Get rid of the No button
+            alert("Correct answer! You win kisses, snacks, and eternal love ❤️");
+        }
+
+        // Add some decorative background hearts
+        for (let i = 0; i < 20; i++) {
+            const heart = document.createElement('div');
+            heart.className = 'heart-bg';
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.top = Math.random() * 100 + 'vh';
+            heart.style.opacity = Math.random();
+            document.body.appendChild(heart);
+        }
+    </script>
+</body>
+</html>
